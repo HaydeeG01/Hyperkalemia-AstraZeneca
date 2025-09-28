@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperkalemia Management Hub | AstraZeneca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --az-dark-blue: #00205B;
+            --az-bright-blue: #00AEEF;
+            --az-accent-gold: #FFC72C;
+            --az-text-primary: #1D2E42;
+            --az-text-secondary: #5A6876;
+            --az-background-light: #F8F9FA;
+            --az-background-white: #FFFFFF;
+            --az-border-color: #E1E5E8;
+            --az-serif-font: 'Lora', serif;
+            --font-primary: 'Manrope', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-primary); font-size: 16px; line-height: 1.6; color: var(--az-text-primary); background-color: var(--az-background-white); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        /* Layout & Typography */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 100px 0; }
+        .section--dark { background-color: var(--az-dark-blue); color: var(--az-background-white); }
+        .section--dark .text-subheadline, .section--dark .text-body-large { color: var(--az-background-white); }
+        .section--dark .text-body-large { opacity: 0.8; }
+        .section__header { text-align: center; margin-bottom: 64px; }
+        .text-headline { font-family: var(--az-serif-font); font-size: clamp(40px, 6vw, 64px); font-weight: 500; line-height: 1.2; color: var(--az-dark-blue); }
+        .text-subheadline { font-family: var(--font-primary); font-size: clamp(24px, 4vw, 32px); font-weight: 600; line-height: 1.3; color: var(--az-dark-blue); }
+        .text-body-large { font-size: 20px; line-height: 1.7; color: var(--az-text-secondary); max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; cursor: pointer; border: 1px solid var(--az-dark-blue); }
+        .btn--primary { background: var(--az-dark-blue); color: white; }
+        .btn--primary:hover { background: var(--az-bright-blue); border-color: var(--az-bright-blue); transform: translateY(-2px); }
+        .btn--secondary { background: transparent; color: var(--az-dark-blue); border-color: var(--az-dark-blue); }
+        .btn--secondary:hover { background: var(--az-dark-blue); color: white; transform: translateY(-2px); }
+
+        /* Header */
+        .header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--az-border-color); z-index: 1000; }
+        .header__container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .header__logo { font-family: var(--az-serif-font); font-size: 24px; font-weight: 600; color: var(--az-dark-blue); text-decoration: none; }
+        .header__nav-list { display: flex; list-style: none; gap: 40px; }
+        .header__nav-link { text-decoration: none; color: var(--az-text-primary); font-weight: 500; font-size: 16px; position: relative; transition: color 0.3s ease; }
+        .header__nav-link:hover { color: var(--az-bright-blue); }
+        .header__nav-link::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 0; height: 2px; background: var(--az-bright-blue); transition: width 0.3s ease; }
+        .header__nav-link:hover::after { width: 100%; }
+        .header__actions { display: flex; align-items: center; gap: 24px; }
+        .header__patient-btn { background: var(--az-dark-blue); color: white; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .header__patient-btn:hover { background: var(--az-bright-blue); transform: translateY(-2px); }
+
+        /* Hero Section */
+        .hero { padding-top: 172px; padding-bottom: 100px; background: linear-gradient(135deg, #F8F9FA 0%, #E9ECF0 100%); }
+        .hero__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+        .hero__image { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); }
+        .hero__cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; }
+
+        /* Myth Section */
+        .myths { background: var(--az-background-light); }
+        .myths__container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; background: var(--az-background-white); padding: 64px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 32, 91, 0.05); }
+        .myths__list-item { padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; border-left: 3px solid transparent; }
+        .myths__list-item:hover { background: rgba(0, 174, 239, 0.05); }
+        .myths__list-item.active { background: rgba(0, 174, 239, 0.1); border-left-color: var(--az-bright-blue); font-weight: 600; }
+        .myths__content { display: none; animation: fadeIn 0.5s ease; }
+        .myths__content.active { display: block; }
+        .myths__content-badge { display: inline-block; padding: 6px 14px; background: rgba(0, 174, 239, 0.1); color: var(--az-bright-blue); border-radius: 20px; font-weight: 600; font-size: 14px; margin-bottom: 24px; }
+        .myths__content-myth { font-family: var(--az-serif-font); font-size: 24px; font-style: italic; color: var(--az-text-secondary); margin-bottom: 24px; border-left: 3px solid var(--az-border-color); padding-left: 20px; }
+        .myths__content-fact { font-size: 18px; line-height: 1.7; }
+
+        /* Pathway Section */
+        .pathway__timeline { display: flex; justify-content: space-between; position: relative; margin-top: 64px; }
+        .pathway__timeline::before { content: ''; position: absolute; top: 24px; left: 5%; right: 5%; height: 2px; background: rgba(255, 255, 255, 0.2); z-index: 1; }
+        .pathway__step { flex: 1; text-align: center; padding: 0 20px; position: relative; z-index: 2; }
+        .pathway__step-icon { width: 50px; height: 50px; background: var(--az-dark-blue); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; transition: all 0.3s ease; color: white; }
+        .pathway__step:hover .pathway__step-icon { background: var(--az-bright-blue); border-color: var(--az-bright-blue); transform: scale(1.1); }
+        .pathway__step-title { font-weight: 600; margin-bottom: 12px; color: white; }
+        .pathway__step-description { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+
+        /* Trust & Action Sections */
+        .trust { background: var(--az-background-light); }
+        .grid-3-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .card { background: var(--az-background-white); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 32, 91, 0.05); transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); }
+        .card__image { width: 100%; height: 250px; object-fit: cover; }
+        .card__content { padding: 32px; flex-grow: 1; }
+        .testimonial { position: relative; padding-left: 40px; }
+        .testimonial::before { content: '“'; font-family: var(--az-serif-font); font-size: 80px; color: var(--az-bright-blue); position: absolute; top: -20px; left: -10px; opacity: 0.5; }
+        .testimonial__text { font-style: italic; margin-bottom: 16px; }
+        .testimonial__author { font-weight: 600; color: var(--az-dark-blue); }
+        .action-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 40px; backdrop-filter: blur(10px); transition: all 0.3s ease; text-align: left; display: flex; flex-direction: column; }
+        .action-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.1); }
+        .action-card__icon { width: 56px; height: 56px; background: rgba(255, 255, 255, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; font-size: 24px; color: var(--az-bright-blue); }
+        .action-card__title { font-size: 24px; font-weight: 700; margin-bottom: 16px; color: white; }
+        .action-card__description { font-size: 16px; margin-bottom: 24px; opacity: 0.8; line-height: 1.6; flex-grow: 1; }
+        .action-card__btn { background: var(--az-background-white); color: var(--az-dark-blue); padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; align-self: flex-start; border: none; }
+        .action-card__btn:hover { background: var(--az-bright-blue); color: white; transform: translateY(-2px); }
+
+        /* Connect Section */
+        .connect-section { padding: 80px 0; border-top: 1px solid var(--az-border-color); }
+        .connect-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+        .connect-item { text-align: center; position: relative; padding: 0 16px; text-decoration: none; color: inherit; }
+        .connect-item:not(:last-child)::after { content: ''; position: absolute; top: 10%; bottom: 10%; right: -16px; border-right: 1px dotted #ccc; }
+        .connect-icon { width: 80px; height: 80px; border-radius: 50%; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; transition: all 0.3s ease; }
+        .connect-item:hover .connect-icon { border-color: var(--az-dark-blue); transform: scale(1.05); }
+        .connect-icon i { font-size: 28px; }
+        .connect-icon img { width: 28px; height: 28px; }
+        .connect-icon .fa-envelope { color: var(--az-accent-gold); }
+        .connect-icon .fa-linkedin-in { color: #0A66C2; }
+        .connect-icon .fa-phone { color: var(--az-text-secondary); }
+        .connect-title { font-family: var(--az-serif-font); font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+        .connect-subtitle { font-size: 14px; color: var(--az-text-secondary); }
+        .connect-subtitle a { text-decoration: underline; color: var(--az-text-secondary); }
+        .connect-subtitle a:hover { color: var(--az-dark-blue); }
+
+        /* Subpages: Patient Portal & Registration */
+        .patient-portal, .registration-page { display: none; min-height: 100vh; }
+        .patient-portal.active, .registration-page.active { display: block; animation: fadeIn 0.5s ease; }
+        .subpage-header { padding: 24px 0; background: var(--az-background-white); border-bottom: 1px solid var(--az-border-color); }
+        .subpage-header__container { display: flex; justify-content: space-between; align-items: center; }
+        .subpage-header__title { font-family: var(--az-serif-font); font-size: 24px; color: var(--az-dark-blue); }
+        
+        /* Patient Portal Specifics */
+        .patient-hero { background-color: var(--az-background-light); text-align: center; }
+        .patient-hero .text-headline { font-size: clamp(32px, 5vw, 48px); }
+        .video-intro { font-size: 18px; color: var(--az-text-secondary); margin: 32px auto 24px auto; max-width: 800px; text-align: center; line-height: 1.6; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 1080px; width: 100%; background: #000; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); margin: 0 auto; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px; }
+        
+        #patient-quiz { background-color: var(--az-background-white); }
+        .quiz-box { max-width: 800px; margin: 0 auto; background: var(--az-background-white); border-radius: 20px; padding: clamp(24px, 5vw, 48px); box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); }
+        .quiz__progress-header { text-align: center; margin-bottom: 40px; }
+        .quiz__progress { width: 100%; height: 8px; background: var(--az-border-color); border-radius: 4px; margin-bottom: 16px; overflow: hidden; }
+        .quiz__progress-bar { height: 100%; background: var(--az-bright-blue); border-radius: 4px; transition: width 0.3s ease; }
+        .quiz__question { display: none; text-align: center; }
+        .quiz__question.active { display: block; animation: fadeIn 0.5s ease; }
+        .quiz__question-title { font-size: 24px; font-weight: 600; color: var(--az-text-primary); margin-bottom: 32px; line-height: 1.4; }
+        .quiz__options { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+        @media (min-width: 600px) { .quiz__options { grid-template-columns: 1fr 1fr; } }
+        .quiz__option { background: var(--az-background-light); border: 2px solid var(--az-border-color); border-radius: 12px; padding: 20px; cursor: pointer; transition: all 0.3s ease; text-align: left; }
+        .quiz__option:hover { border-color: var(--az-bright-blue); transform: translateY(-2px); }
+        .quiz__option.selected { background: rgba(0, 174, 239, 0.1); border-color: var(--az-bright-blue); }
+        .quiz__results { display: none; text-align: center; padding: 40px 0; }
+        .quiz__results.active { display: block; animation: fadeIn 0.5s ease; }
+        .quiz__badge { width: 120px; height: 120px; background: var(--az-dark-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; font-size: 48px; color: white; }
+        
+        .patient-resources-grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 1080px; margin: 0 auto; }
+        @media (min-width: 768px) { .patient-resources-grid { grid-template-columns: 1fr 1fr; } }
+        .resource-card { 
+            background: var(--az-background-white); 
+            border: none;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .resource-card__header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .resource-card__icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; background-color: var(--az-bright-blue); }
+        .resource-card__title { color: var(--az-dark-blue); font-size: 20px; font-weight: 700; }
+        .resource-card p { color: var(--az-text-secondary); margin-bottom: 24px; flex-grow: 1; }
+        .resource-card .btn {
+            background: transparent;
+            color: var(--az-dark-blue);
+            border-color: var(--az-dark-blue);
+            align-self: flex-start;
+        }
+        .resource-card .btn:hover {
+            background: var(--az-dark-blue);
+            color: white;
+        }
+        
+        .patient-reply-section { background-color: var(--az-background-light); }
+        .reply-form { max-width: 800px; margin: 0 auto; background: var(--az-background-white); padding: 48px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); }
+
+        /* Registration Page Specifics */
+        .registration-page { background: var(--az-background-light); }
+        .registration-form-container { max-width: 600px; margin: 80px auto; background: var(--az-background-white); padding: 48px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 32, 91, 0.1); }
+        
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid var(--az-border-color); border-radius: 8px; font-family: var(--font-primary); font-size: 16px; }
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        /* Subscribe Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(29, 46, 66, 0.7); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { background: white; padding: 40px; border-radius: 8px; max-width: 500px; width: 90%; position: relative; transform: scale(0.9); transition: all 0.3s ease; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--az-text-secondary); }
+        .modal-title { font-family: var(--az-serif-font); font-size: 32px; font-weight: 500; margin-bottom: 16px; }
+        .modal-text { font-size: 14px; color: var(--az-text-secondary); margin-bottom: 24px; }
+        .modal-form label { font-family: var(--az-serif-font); font-weight: 600; }
+        .modal-recaptcha { height: 78px; background: #f9f9f9; border: 1px solid #d3d3d3; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555; margin-top: 16px; }
+        .modal-submit { background: white; border: 1px solid #ccc; padding: 12px 24px; font-family: var(--az-serif-font); font-size: 18px; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-top: 24px; transition: all 0.3s ease; }
+        .modal-submit:hover { border-color: var(--az-dark-blue); color: var(--az-dark-blue); }
+
+        /* Footer */
+        .footer { background: var(--az-dark-blue); color: white; padding: 80px 0 40px 0; }
+        .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 64px; }
+        .footer__links a { color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s ease; }
+        .footer__links a:hover { color: white; }
+        .footer__bottom { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 32px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero__grid, .myths__container { grid-template-columns: 1fr; gap: 40px; }
+            .pathway__timeline { flex-direction: column; gap: 40px; }
+            .pathway__timeline::before { display: none; }
+            .footer__grid, .connect-grid { grid-template-columns: 1fr 1fr; }
+            .connect-item:nth-child(2n)::after { display: none; }
+            .connect-item { margin-bottom: 32px; }
+        }
+        @media (max-width: 768px) {
+            .header__nav-list { display: none; }
+            .footer__grid { grid-template-columns: 1fr; }
+            .grid-3-col { grid-template-columns: 1fr; }
+            .connect-grid { grid-template-columns: 1fr; }
+            .connect-item::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__container">
+                <a href="https://www.astrazeneca.com/" class="header__logo" title="Return to AstraZeneca Home">AstraZeneca</a>
+                <nav>
+                    <ul class="header__nav-list">
+                        <li><a href="#overview" class="header__nav-link">Overview</a></li>
+                        <li><a href="#myths" class="header__nav-link">Myths vs Facts</a></li>
+                        <li><a href="#pathway" class="header__nav-link">Prescribing</a></li>
+                        <li><a href="#evidence" class="header__nav-link">Evidence</a></li>
+                    </ul>
+                </nav>
+                <div class="header__actions">
+                    <button class="header__patient-btn" onclick="showPatientPortal()">For Patients</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for HCPs -->
+    <main id="hcp-content">
+        <!-- Hero Section -->
+        <section class="hero" id="overview">
+            <div class="container">
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <h1 class="text-headline">Simple Care,<br>Better Lives</h1>
+                        <p class="text-body-large">Hyperkalemia treatment made easy! Clear evidence, simplified processes, and peer insights for Dutch nephrologists.</p>
+                        <div class="hero__cta">
+                            <a href="#pathway" class="btn btn--primary"><i class="fas fa-route"></i> View 5-Minute Prescribing Guide</a>
+                            <a href="#evidence" class="btn btn--secondary"><i class="fas fa-users"></i> Explore Peer Testimonials</a>
+                        </div>
+                    </div>
+                    <div><img src="https://www.astrazeneca.com/content/dam/az/Investor_Relations/annual-report-2024/Therapy-Areas-BioPharma-430x265.webp/jcr:content/renditions/cq5dam.web.480.Therapy-Areas-BioPharma-430x265.webp" alt="Abstract molecular visualization representing biopharmaceuticals" class="hero__image"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth Busters Section -->
+        <section class="myths section" id="myths">
+            <div class="container">
+                <div class="section__header"><h2 class="text-subheadline">Don't Let Myths Hold You Back</h2><p class="text-body-large">Click on each myth to reveal the facts about modern potassium binders.</p></div>
+                <div class="myths__container">
+                    <div class="myths__list"><h3 class="text-subheadline" style="margin-bottom: 24px;">Common Myths</h3><div class="myths__list-item active" onclick="showMyth(1, this)">Reimbursement Complexity</div><div class="myths__list-item" onclick="showMyth(2, this)">Patient Cost Burden</div><div class="myths__list-item" onclick="showMyth(3, this)">Limited Patient Benefit</div><div class="myths__list-item" onclick="showMyth(4, this)">Increased Admin Workload</div></div>
+                    <div>
+                        <div class="myths__content active" id="myth-1"><div class="myths__content-badge">Clinical Reality</div><p class="myths__content-myth">"The reimbursement process (TBR) is complicated and time-consuming."</p><p class="myths__content-fact"><strong>FACT: The TBR is a streamlined digital process fully managed for you.</strong> Prescribing takes less than 5 minutes, with no extra paperwork for your clinic. AstraZeneca covers 100% of the patient co-payment automatically.</p></div>
+                        <div class="myths__content" id="myth-2"><div class="myths__content-badge">Clinical Reality</div><p class="myths__content-myth">"This treatment is too expensive for my patients."</p><p class="myths__content-fact"><strong>FACT: Patients pay €0 out-of-pocket.</strong> The TBR system ensures cost is never a barrier to accessing patient-friendly treatment. Full reimbursement is guaranteed.</p></div>
+                        <div class="myths__content" id="myth-3"><div class="myths__content-badge">Clinical Reality</div><p class="myths__content-myth">"Patients won't notice significant benefits from newer treatments."</p><p class="myths__content-fact"><strong>FACT: Clinical studies show 85% of patients report significant quality of life improvements,</strong> including reduced dietary restrictions and increased confidence in daily activities.</p></div>
+                        <div class="myths__content" id="myth-4"><div class="myths__content-badge">Clinical Reality</div><p class="myths__content-myth">"The administrative burden will overwhelm my practice."</p><p class="myths__content-fact"><strong>FACT: Zero additional administrative work required.</strong> The digital TBR system handles all reimbursement processes automatically in the background.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prescribing Pathway Section -->
+        <section class="pathway section section--dark" id="pathway">
+            <div class="container">
+                <div class="section__header"><h2 class="text-subheadline">The 5-Minute Prescribing Pathway</h2><p class="text-body-large">A clear, step-by-step process designed for efficiency in clinical practice.</p></div>
+                <div class="pathway__timeline">
+                    <div class="pathway__step"><div class="pathway__step-icon">1</div><h3 class="pathway__step-title">Confirm Diagnosis</h3><p class="pathway__step-description">Verify K+ >5.5 mmol/L and assess clinical need for intervention.</p></div>
+                    <div class="pathway__step"><div class="pathway__step-icon">2</div><h3 class="pathway__step-title">Check Eligibility</h3><p class="pathway__step-description">Review patient history and suitability per Dutch treatment guidelines.</p></div>
+                    <div class="pathway__step"><div class="pathway__step-icon">3</div><h3 class="pathway__step-title">Prescribe via E-System</h3><p class="pathway__step-description">Use your standard system. TBR automatically covers co-payment.</p></div>
+                    <div class="pathway__step"><div class="pathway__step-icon">4</div><h3 class="pathway__step-title">Educate Patient</h3><p class="pathway__step-description">Explain QoL benefits and reassure of zero out-of-pocket costs.</p></div>
+                    <div class="pathway__step"><div class="pathway__step-icon">5</div><h3 class="pathway__step-title">Schedule Follow-Up</h3><p class="pathway__step-description">Arrange routine monitoring as per standard hyperkalemia protocols.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust & Evidence Section -->
+        <section class="trust section" id="evidence">
+            <div class="container">
+                <div class="section__header"><h2 class="text-subheadline">Trust & Evidence Hub</h2><p class="text-body-large">Real experiences from your peers and clinical evidence.</p></div>
+                <div class="grid-3-col">
+                    <div class="card"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1964&auto=format&fit=crop" alt="Portrait of a confident and friendly male doctor in a clinical setting" class="card__image"><div class="card__content"><h3 class="text-subheadline">Peer Testimonials</h3><div class="testimonial"><p class="testimonial__text">"I was initially concerned about the TBR process, but it's remarkably straightforward. More importantly, I've seen tangible improvements in my patients' quality of life and dietary freedom."</p><p class="testimonial__author">— Dr. Sarah van der Berg, Nephrologist, Amsterdam UMC</p></div></div></div>
+                    <div class="card"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1932&auto=format&fit=crop" alt="Microscopic view of cellular structures representing clinical data" class="card__image"><div class="card__content"><h3 class="text-subheadline">Clinical Evidence</h3><p><strong>Key Clinical Outcomes:</strong><ul style="list-style-position: inside; padding-left: 8px; color: var(--az-text-secondary);"><li style="margin-bottom: 8px;"><strong>85% of patients</strong> report improved quality of life</li><li style="margin-bottom: 8px;"><strong>Significant reduction</strong> in dietary potassium restrictions</li><li style="margin-bottom: 8px;"><strong>Maintained efficacy</strong> in long-term K+ management</li><li><strong>Excellent safety profile</strong> in CKD populations</li></ul></p></div></div>
+                    <div class="card"><img src="https://www.astrazeneca.com/content/dam/az/Investor_Relations/annual-report-2024/Therapy-Areas-Rare-Disease-430x265.webp/jcr:content/renditions/cq5dam.web.480.Therapy-Areas-Rare-Disease-430x265.webp" alt="Mother and child in a caring moment, representing patient impact" class="card__image"><div class="card__content"><h3 class="text-subheadline">Patient Impact</h3><div class="testimonial"><p class="testimonial__text">"Before starting this treatment, I was constantly worried about potassium in my food. Now I can enjoy meals with my family without that constant fear. My doctor explained there would be no extra cost, which was a huge relief."</p><p class="testimonial__author">— Patient, 64, CKD Stage 4 (Anonymous)</p></div></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Action Section -->
+        <section class="section section--dark" id="action">
+            <div class="container">
+                <div class="section__header"><h2 class="text-subheadline">Take the Next Step</h2><p class="text-body-large">Access exclusive resources and join the conversation.</p></div>
+                <div class="grid-3-col">
+                    <div class="action-card"><div class="action-card__icon"><i class="fas fa-video"></i></div><h3 class="action-card__title">Join Our Webinar</h3><p class="action-card__description">"Hyperkalemia Management 2025: A Practical Workshop on New Treatments and Reimbursement"</p><button class="action-card__btn" onclick="showRegistrationPage()">Register Now <i class="fas fa-arrow-right"></i></button></div>
+                    <div class="action-card"><div class="action-card__icon"><i class="fas fa-download"></i></div><h3 class="action-card__title">Download Resources</h3><p class="action-card__description">Get instant access to clinical summaries, TBR process guides, and patient communication templates.</p><a href="#" class="action-card__btn">Download Now <i class="fas fa-download"></i></a></div>
+                    <div class="action-card"><div class="action-card__icon"><i class="fas fa-comments"></i></div><h3 class="action-card__title">Connect with Peers</h3><p class="action-card__description">Join our professional network to share experiences and get support from fellow nephrologists.</p><a href="#" class="action-card__btn">Join Network <i class="fas fa-users"></i></a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section class="connect-section">
+            <div class="container">
+                <div class="connect-grid">
+                    <div class="connect-item" onclick="openSubscribeModal()" style="cursor: pointer;">
+                        <div class="connect-icon"><i class="fas fa-envelope"></i></div>
+                        <h3 class="connect-title">Subscribe</h3>
+                        <p class="connect-subtitle"><a href="#" onclick="event.preventDefault(); openSubscribeModal();">Sign up to receive our news alerts</a></p>
+                    </div>
+                    <a href="https://x.com/AstraZeneca" target="_blank" class="connect-item">
+                        <div class="connect-icon"><img src="data:image/jpeg;base64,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" alt="X logo"></div>
+                        <h3 class="connect-title">Follow us</h3>
+                        <p class="connect-subtitle">Join in the conversation</p>
+                    </a>
+                    <a href="https://www.linkedin.com/company/astrazeneca/" target="_blank" class="connect-item">
+                        <div class="connect-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <h3 class="connect-title">LinkedIn</h3>
+                        <p class="connect-subtitle">Join in the conversation</p>
+                    </a>
+                    <a href="https://www.astrazeneca.com/media-centre/contacts.html" target="_blank" class="connect-item">
+                        <div class="connect-icon"><i class="fas fa-phone"></i></div>
+                        <h3 class="connect-title">Contacts</h3>
+                        <p class="connect-subtitle">View global media contacts</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Patient Portal Subpage -->
+    <div class="patient-portal" id="patient-portal">
+        
+        <!-- 1. Video Section -->
+        <section class="patient-hero section">
+            <div class="container">
+                <div class="section__header" style="margin-bottom: 40px;">
+                    <h1 class="text-headline">What Are Your Kidneys Trying to Tell You?</h1>
+                    <p class="video-intro">Watch this short video to get started on your journey to better kidney health management.</p>
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/lVZM55aWgJA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Quiz Section -->
+        <section id="patient-quiz" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="text-subheadline">Kidney Health Detective Quiz</h2>
+                    <p class="text-body-large">Take our health quiz to learn more about kidney health and potassium management.</p>
+                </div>
+                
+                <div class="quiz-box">
+                    <div class="quiz__progress-header">
+                        <div class="quiz__progress"><div class="quiz__progress-bar" id="progress-bar" style="width: 20%;"></div></div>
+                        <p style="color: var(--az-text-secondary); font-size: 14px;">Question <span id="current-question">1</span> of <span id="total-questions">5</span></p>
+                    </div>
+                    <div class="quiz__content-wrapper">
+                        <div class="quiz__question active" data-question="1"><h3 class="quiz__question-title">How often do you think about the potassium content in your food?</h3><div class="quiz__options"><div class="quiz__option" onclick="selectOption(this)"><h4>Never</h4><p>I don't usually consider it.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Sometimes</h4><p>I occasionally think about it.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Very Often</h4><p>I regularly worry about it.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Always</h4><p>It's a constant concern.</p></div></div><button class="btn btn--primary" onclick="nextQuestion()" disabled id="next-btn-1">Next <i class="fas fa-arrow-right"></i></button></div>
+                        <div class="quiz__question" data-question="2"><h3 class="quiz__question-title">How would you describe your current relationship with your healthcare team?</h3><div class="quiz__options"><div class="quiz__option" onclick="selectOption(this)"><h4>Excellent</h4><p>I feel very comfortable.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Good</h4><p>Generally positive.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Fair</h4><p>Could be improved.</p></div><div class="quiz__option" onclick="selectOption(this)"><h4>Needs Improvement</h4><p>I feel uncertain.</p></div></div><button class="btn btn--primary" onclick="nextQuestion()" disabled id="next-btn-2">Next <i class="fas fa-arrow-right"></i></button></div>
+                        <div class="quiz__question" data-question="3"><h3 class="quiz__question-title">What concerns you most about kidney disease management?</h3><div class="quiz__options"><div class="quiz__option" onclick="selectOption(this)"><h4>Dietary Restrictions</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Treatment Costs</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Side Effects</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Lifestyle Impact</h4></div></div><button class="btn btn--primary" onclick="nextQuestion()" disabled id="next-btn-3">Next <i class="fas fa-arrow-right"></i></button></div>
+                        <div class="quiz__question" data-question="4"><h3 class="quiz__question-title">How familiar are you with modern hyperkalemia treatments?</h3><div class="quiz__options"><div class="quiz__option" onclick="selectOption(this)"><h4>Very Familiar</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Somewhat Familiar</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Not Very Familiar</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Not Familiar At All</h4></div></div><button class="btn btn--primary" onclick="nextQuestion()" disabled id="next-btn-4">Next <i class="fas fa-arrow-right"></i></button></div>
+                        <div class="quiz__question" data-question="5"><h3 class="quiz__question-title">What would help you feel more confident about discussing treatment options with your doctor?</h3><div class="quiz__options"><div class="quiz__option" onclick="selectOption(this)"><h4>List of Questions to Ask</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Other Patients' Experiences</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Educational Materials</h4></div><div class="quiz__option" onclick="selectOption(this)"><h4>Support Community</h4></div></div><button class="btn btn--primary" onclick="showResults()" disabled id="next-btn-5">See My Results <i class="fas fa-trophy"></i></button></div>
+                        <div class="quiz__results" id="quiz-results"><div class="quiz__badge"><i class="fas fa-award"></i></div><h3 class="text-subheadline" style="margin-bottom: 20px;">Congratulations, Health Detective!</h3><p class="text-body-large" style="font-size: 18px; margin-bottom: 40px;">You've earned your <strong>"Kidney Health Explorer"</strong> badge! Based on your answers, we've prepared a personalized Health Insight Report with resources tailored just for you.</p><div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;"><button class="btn btn--primary"><i class="fas fa-download"></i> Download Your Guide</button><button class="btn btn--secondary"><i class="fas fa-users"></i> Join Patient Community</button></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. Resources Section -->
+        <section class="patient-resources section section--dark">
+            <div class="container">
+                <div class="section__header"><h2 class="text-subheadline">Ready to Talk to Your Doctor?</h2><p class="text-body-large">We'll help you prepare for that important conversation.</p></div>
+                <div class="patient-resources-grid">
+                    <div class="resource-card"><div class="resource-card__header"><div class="resource-card__icon"><i class="fas fa-clipboard-list"></i></div><h3 class="resource-card__title">Conversation Guide</h3></div><p>A step-by-step guide on how to discuss hyperkalemia treatment options with your healthcare provider.</p><a href="#" class="btn">Download Guide</a></div>
+                    <div class="resource-card"><div class="resource-card__header"><div class="resource-card__icon"><i class="fas fa-question-circle"></i></div><h3 class="resource-card__title">Questions to Ask</h3></div><p>Essential questions about treatment options, costs, and lifestyle impact to discuss with your doctor.</p><a href="#" class="btn">Get Questions</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Reply Form Section -->
+        <section class="patient-reply-section section">
+            <div class="container">
+                <form class="reply-form" onsubmit="event.preventDefault(); alert('Thank you for your message!'); this.reset();">
+                    <h3 class="text-subheadline" style="text-align: center; margin-bottom: 32px;">Leave a Reply</h3>
+                    <div class="form-group"><label for="reply-name">Name</label><input type="text" id="reply-name" class="form-control" required></div>
+                    <div class="form-group"><label for="reply-email">Email</label><input type="email" id="reply-email" class="form-control" required></div>
+                    <div class="form-group"><label for="reply-text">Your Message</label><textarea id="reply-text" class="form-control" required></textarea></div>
+                    <button type="submit" class="btn btn--primary" style="margin: 0 auto; display: flex;">Post Reply</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Registration Subpage -->
+    <div class="registration-page" id="registration-page">
+        <header class="subpage-header">
+            <div class="container subpage-header__container"><h2 class="subpage-header__title">Webinar Registration</h2><button class="btn btn--secondary" onclick="showHCPContent()"><i class="fas fa-arrow-left"></i> Back</button></div>
+        </header>
+        <div class="container">
+            <div class="registration-form-container">
+                <h2 class="text-subheadline" style="text-align: center; margin-bottom: 16px;">Register for the Webinar</h2>
+                <p class="text-body-large" style="text-align: center; font-size: 16px; margin-bottom: 32px;">"Hyperkalemia Management 2025: A Practical Workshop on New Treatments and Reimbursement"</p>
+                <form onsubmit="event.preventDefault(); alert('Thank you for registering! A confirmation email has been sent.'); this.reset(); showHCPContent();">
+                    <div class="form-group"><label for="reg-name">Full Name</label><input type="text" id="reg-name" class="form-control" required></div>
+                    <div class="form-group"><label for="reg-email">Email Address</label><input type="email" id="reg-email" class="form-control" required></div>
+                    <div class="form-group"><label for="reg-clinic">Clinic / Hospital</label><input type="text" id="reg-clinic" class="form-control" required></div>
+                    <button type="submit" class="btn btn--primary" style="width: 100%;">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div><h3 class="header__logo" style="color: white; margin-bottom: 24px;">AstraZeneca Websites</h3><p style="color: rgba(255, 255, 255, 0.7); font-size: 14px;">This website is intended for people seeking information on AstraZeneca's worldwide business. Our country sites can be located in the AZ Network.</p></div>
+                <div><h3>Resources</h3><ul class="footer__links" style="list-style: none; padding: 0; margin-top: 16px; display: flex; flex-direction: column; gap: 12px;"><li><a href="#">All resources</a></li><li><a href="#">Externally sponsored scientific research</a></li><li><a href="#">Medical Information for HCPs</a></li><li><a href="#">Report a possible side effect</a></li></ul></div>
+                <div><h3>Quick links</h3><ul class="footer__links" style="list-style: none; padding: 0; margin-top: 16px; display: flex; flex-direction: column; gap: 12px;"><li><a href="#">Media</a></li><li><a href="#">Investor Relations</a></li><li><a href="#">Partnering</a></li><li><a href="#">Careers</a></li></ul></div>
+            </div>
+            <div class="footer__bottom"><p>Legal notice and Terms of Use | Privacy notice | Site map | Contact us | Cookie preferences</p><p style="margin-top: 8px;">&copy; AstraZeneca 2024</p></div>
+        </div>
+    </footer>
+
+    <!-- Subscribe Modal -->
+    <div class="modal-overlay" id="subscribe-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSubscribeModal()">&times;</button>
+            <h2 class="modal-title">Sign up to email alerts</h2>
+            <p class="modal-text">Your email address will only be used to provide you with services from AstraZeneca that you requested. You can opt out from email subscriptions at any time. Your personal information will not be provided to any third party without your permission.</p>
+            <form class="modal-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); closeSubscribeModal(); this.reset();">
+                <div class="form-group">
+                    <label for="sub-email">Email</label>
+                    <input type="email" id="sub-email" class="form-control" required>
+                </div>
+                <div class="modal-recaptcha">
+                    <!-- This is a placeholder for a real reCAPTCHA implementation -->
+                    <p>reCAPTCHA placeholder</p>
+                </div>
+                <button type="submit" class="modal-submit">Sign up <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL STATE =====
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+        const patientBtn = document.querySelector('.header__patient-btn');
+        const subscribeModal = document.getElementById('subscribe-modal');
+
+        // ===== NAVIGATION =====
+        function showHCPContent() {
+            document.getElementById('patient-portal').classList.remove('active');
+            document.getElementById('registration-page').classList.remove('active');
+            document.getElementById('hcp-content').style.display = 'block';
+            patientBtn.innerHTML = `For Patients`;
+            patientBtn.onclick = showPatientPortal;
+            window.scrollTo(0, 0);
+        }
+
+        function showPatientPortal() {
+            document.getElementById('hcp-content').style.display = 'none';
+            document.getElementById('registration-page').classList.remove('active');
+            document.getElementById('patient-portal').classList.add('active');
+            patientBtn.innerHTML = `<i class="fas fa-arrow-left"></i> Back to HCP Hub`;
+            patientBtn.onclick = showHCPContent;
+            window.scrollTo(0, 0);
+        }
+
+        function showRegistrationPage() {
+            document.getElementById('hcp-content').style.display = 'none';
+            document.getElementById('patient-portal').classList.remove('active');
+            document.getElementById('registration-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // ===== SUBSCRIBE MODAL =====
+        function openSubscribeModal() {
+            subscribeModal.classList.add('active');
+        }
+        function closeSubscribeModal() {
+            subscribeModal.classList.remove('active');
+        }
+        subscribeModal.addEventListener('click', (e) => {
+            if (e.target === subscribeModal) {
+                closeSubscribeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape" && subscribeModal.classList.contains('active')) {
+                closeSubscribeModal();
+            }
+        });
+
+        // ===== MYTH SECTION LOGIC =====
+        function showMyth(mythId, element) {
+            document.querySelectorAll('.myths__content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.myths__list-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(`myth-${mythId}`).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // ===== QUIZ FUNCTIONALITY =====
+        function selectOption(option) {
+            const options = option.parentElement.querySelectorAll('.quiz__option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            document.getElementById(`next-btn-${currentQuestion}`).disabled = false;
+        }
+
+        function nextQuestion() {
+            const currentQ = document.querySelector(`.quiz__question[data-question="${currentQuestion}"]`);
+            if (currentQ) currentQ.classList.remove('active');
+            currentQuestion++;
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = `${(currentQuestion / totalQuestions) * 100}%`;
+            document.getElementById('current-question').textContent = currentQuestion;
+            if (currentQuestion <= totalQuestions) {
+                const nextQ = document.querySelector(`.quiz__question[data-question="${currentQuestion}"]`);
+                if (nextQ) nextQ.classList.add('active');
+            }
+        }
+
+        function showResults() {
+            const currentQ = document.querySelector(`.quiz__question[data-question="${currentQuestion}"]`);
+            if(currentQ) currentQ.classList.remove('active');
+            document.getElementById('progress-bar').style.width = '100%';
+            document.getElementById('quiz-results').classList.add('active');
+        }
+    </script>
+</body>
+</html>
